@@ -15,8 +15,16 @@ sitemap: false
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 <style>
 @page { size: A4; margin: 0; }
-html, body { background: #05080E; }
-.kit { width: 210mm; height: 297mm; margin: 0 auto; background: var(--night); display: flex; flex-direction: column; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* The kit is printed on white. PDF viewers draw a page in tiles and can leave hairline gaps
+   between them; on a dark page the white underneath shows through as lines. */
+html, body { background: #fff; }
+.kit { --night: #fff; --panel: #F4F6FA; --line: #DCE1EA; --line-2: #C3CBD9; --white: #0B1220; --text: #0B1220; --soft: #2B3648; --mute: #596579;
+  width: 210mm; height: 297mm; margin: 0 auto; background: #fff; color: var(--text); display: flex; flex-direction: column; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media screen { html, body { background: #E7EAF0; } .kit { margin: 28px auto; box-shadow: 0 2px 28px rgba(11, 18, 32, .14); } }
+.kit .mark path:nth-child(1) { fill: #3F74D8; }
+.kit .mark path:nth-child(3) { fill: #0B1220; }
+.kit .figs dd em, .kit .gk__grade { color: #E0920C !important; }
+.kit .gk__ends { color: var(--mute) !important; }
 .kit__in { flex: 1; padding: 52px 60px 0; display: flex; flex-direction: column; }
 .kit__top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--mute); }
 .kit .brand { font-size: 19px; gap: 11px; }
@@ -48,7 +56,6 @@ html, body { background: #05080E; }
 .kit .band p { font-size: 13.5px; font-weight: 500; }
 .kit .band__mail { display: block; margin-top: 10px; font-size: 42px; letter-spacing: -.04em; }
 .kit .band ul { text-align: right; font-size: 14.5px; font-weight: 600; line-height: 1.6; }
-@media print { html, body { background: var(--night); } }
 </style>
 </head>
 <body>

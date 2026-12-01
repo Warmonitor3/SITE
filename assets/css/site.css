@@ -99,16 +99,18 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .tm-eu, .tm-me, .tm-ua { animation: none; } }
 .theatre:has(.key__ua:hover) :is(.tm-eu, .tm-me), .theatre:has(.key__eu:hover) :is(.tm-ua, .tm-me), .theatre:has(.key__me:hover) :is(.tm-ua, .tm-eu) { opacity: .28; }
 
-.tm-labels li { position: absolute; white-space: nowrap; line-height: 1; }
-.tm-sea { transform: translate(-50%, -50%); font-style: italic; font-size: 12px; letter-spacing: .06em; color: #5F7397; }
-.tm-reg { transform: translate(-50%, -50%); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.tm-labels li { position: absolute; white-space: nowrap; line-height: 1; font-size: clamp(11.5px, .84vw, 15px); }
+.tm-sea { transform: translate(-50%, -50%); font-style: italic; letter-spacing: .06em; padding-left: .06em; line-height: 1.2 !important; text-align: center; color: #5F7397; }
+.tm-reg { transform: translate(-50%, -50%); font-weight: 700; letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; }
 .tm-reg--ua { color: var(--on-amber); }
 .tm-reg--eu { color: #A9C6FA; }
 .tm-reg--me { color: #F3C3B8; }
-.tm-city { font-size: 12px; font-weight: 500; color: var(--soft); padding-left: 9px; margin-top: -6px; }
-.tm-city i { position: absolute; left: -2.5px; top: 3.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 2px rgba(9, 15, 26, .55); }
-.tm-city.tm-l { padding-left: 0; padding-right: 9px; transform: translateX(-100%); }
+.tm-city { font-weight: 500; color: var(--soft); padding-left: 10px; margin-top: -.5em; }
+.tm-city i { position: absolute; left: -2.5px; top: calc(.5em - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 2px rgba(9, 15, 26, .55); }
+.tm-city.tm-l { padding-left: 0; padding-right: 10px; transform: translateX(-100%); }
 .tm-city.tm-l i { left: auto; right: -2.5px; }
+.tm-city.tm-a { padding: 0 0 9px; margin-top: 0; transform: translate(-50%, -100%); }
+.tm-city.tm-a i { left: 50%; top: auto; bottom: -2.5px; margin-left: -2.5px; }
 .tm-city--ua { color: var(--on-amber); font-weight: 600; }
 .tm-city--ua i { background: var(--on-amber); box-shadow: none; }
 
@@ -348,11 +350,12 @@ h2 { font-weight: 600; font-stretch: 92%; font-size: 42px; line-height: 1.04; le
   .hero__lede { font-size: 18px; margin-top: 20px; }
   .theatre .act { margin-top: 28px; }
   .tm-minor { display: none; }
-  .tm-sea { font-size: 10px; }
-  .tm-reg { font-size: 9px; letter-spacing: .1em; }
-  .tm-city { font-size: 10.5px; padding-left: 7px; margin-top: -5px; }
+  .tm-labels li { font-size: 10.5px; }
+  .tm-labels .tm-reg { font-size: 9px; letter-spacing: .1em; padding-left: .1em; }
+  .tm-labels .tm-sea { font-size: 10px; }
+  .tm-city { padding-left: 7px; }
   .tm-city.tm-l { padding-right: 7px; }
-  .tm-city i { width: 4px; height: 4px; left: -2px; top: 3px; }
+  .tm-city i { width: 4px; height: 4px; left: -2px; top: calc(.5em - 2px); }
   .tm-city.tm-l i { right: -2px; }
   .map__grid .lon { display: none; }
   .map__grid span { font-size: 9.5px; }
