@@ -11,7 +11,7 @@ description: Selected War Monitor reports on Ukraine, European defence, the Midd
 <div class="wrap cov-top">
   <div class="cov-top__l">
     <h1>Coverage</h1>
-    <p>Selected reports, grouped by theme. Each links to the original post on X.</p>
+    <p>Selected reports, grouped by theme. Each links to the original post on X. New reports appear on X first.</p>
     <nav class="jump" aria-label="Themes">
     {%- for theme in site.data.themes -%}
       {%- assign items = site.data.coverage | where: "theme", theme.id -%}
@@ -37,7 +37,7 @@ description: Selected War Monitor reports on Ukraine, European defence, the Midd
     <li><a class="card"{% if num %} id="r{{ num }}"{% endif %} href="{{ item.url }}">
       <p class="card__meta"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>{% if item.priority %}<span class="pri">{{ item.priority }}</span>{% endif %}</p>
       <h3 class="card__h">{{ item.title }}</h3>
-      <p class="card__foot">{% if num %}<span class="badge" title="Marker {{ num }} on the map">{{ num }}</span>{% endif %}{% if item.grade %}<span class="chip" title="Reliability grade">{{ item.grade }}</span>{% endif %}{% if item.source %}<span>Cites {{ item.source }}</span>{% endif %}<span class="card__x">Post on X</span></p>
+      <p class="card__foot">{% if num %}<span class="badge" title="Marker {{ num }} on the map">{{ num }}</span>{% endif %}{% if item.source %}<span>Cites {{ item.source }}</span>{% endif %}<span class="card__x">Post on X</span></p>
     </a></li>
     {%- endfor %}
   </ul>

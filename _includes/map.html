@@ -1,10 +1,9 @@
 {%- comment -%}
-  Draws the map and one numbered marker for each item that has lat and lon.
+  The boxed map on the Coverage page. Draws one numbered marker for each item that has lat and lon,
+  in the same order as the list beside it.
   Frame: 11 west to 58 east, 23 to 65 north, Mercator. Keep in step with tools/make-map.mjs.
-  include.items: list of coverage items, in the same order as the list beside it.
 {%- endcomment -%}
 {%- assign n = 0 -%}
-{%- assign located = include.items | where_exp: "i", "i.lat" | sort: "date" -%}
 <figure class="map">
   <div class="map__frame">
     <img src="{{ '/assets/img/map.svg' | relative_url }}" width="2000" height="1817" alt="Map of Europe and the Middle East. Numbered markers show where the listed reports took place.">
@@ -26,5 +25,5 @@
     {%- endfor %}
     </ol>
   </div>
-  <figcaption>{% if located.size > 1 %}Selected reports, {{ located.first.date | date: "%-d %b" }} to {{ located.last.date | date: "%-d %b %Y" }}. {% endif %}Positions are approximate. Map data from Natural Earth.</figcaption>
+  <figcaption>Numbered markers match the reports listed. Positions are approximate. Map data from Natural Earth.</figcaption>
 </figure>

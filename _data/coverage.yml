@@ -1,4 +1,4 @@
-# Coverage items. Newest first. To add one, copy a block, paste it at the top
+# Selected reports shown on the Coverage page. Newest first. To add one, copy a block, paste it at the top
 # and change the values. Nothing else needs editing.
 #
 #   title      Short headline. Required.
@@ -7,8 +7,6 @@
 #   url        Link to the post on X. Required.
 #   priority   Optional priority tag, for example Breaking.
 #   source     Optional. The source the report cites, for example Reuters.
-#   grade      Optional reliability grade, for example B2.
-#   featured   Optional. true puts the item on the home page (keep to about five).
 #   place      Optional. Short place name shown beside the map marker.
 #   lat, lon   Optional. Decimal degrees. Adds a numbered marker to the map.
 #              The map covers 23 to 65 north and 11 west to 58 east.
@@ -19,7 +17,6 @@
   theme: europe
   url: https://x.com/WarMonitor3/status/2127717425336537256
   priority: Breaking
-  featured: true
   place: Estonian border
   lat: 59.38
   lon: 28.19
@@ -35,7 +32,6 @@
   url: https://x.com/WarMonitor3/status/2127522577333813302
   priority: Breaking
   source: Reuters
-  featured: true
   place: Off Egypt
   lat: 32.4
   lon: 29.5
@@ -44,7 +40,6 @@
   date: 2026-11-30
   theme: ukraine
   url: https://x.com/WarMonitor3/status/2127355223228174731
-  featured: true
   place: Novopavlivka
   lat: 48.1
   lon: 36.7
@@ -54,7 +49,6 @@
   theme: maritime
   url: https://x.com/WarMonitor3/status/2127046109407453649
   priority: Breaking
-  featured: true
   place: Mediterranean
   lat: 34.6
   lon: 19.0
@@ -82,7 +76,6 @@
   theme: ukraine
   url: https://x.com/WarMonitor3/status/2123821803659264243
   source: BBC
-  featured: true
   place: Kyiv
   lat: 50.45
   lon: 30.52

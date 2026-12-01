@@ -44,7 +44,18 @@ const base = process.argv[2] || 'http://127.0.0.1:4173';
   // Media kit, one A4 page.
   page = await (await browser.newContext()).newPage();
   await page.goto(base + '/media-kit/', { waitUntil: 'networkidle' });
+  // The site font is a variable font. Chromium can only embed those in a PDF as drawn shapes,
+  // which some PDF viewers render with stray lines. For the PDF, swap in fixed-weight copies.
+  const face = (file, weight, family) => `@font-face{font-family:"${family}";font-weight:${weight};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', file)).toString('base64')}) format("woff2")}`;
+  await page.addStyleTag({ content: [
+    face('archivo-pdf-300.woff2', 300, 'Archivo PDF'), face('archivo-pdf-400.woff2', 400, 'Archivo PDF'), face('archivo-pdf-500.woff2', 500, 'Archivo PDF'),
+    face('archivo-pdf-600.woff2', 600, 'Archivo PDF'), face('archivo-pdf-700.woff2', 700, 'Archivo PDF'), face('archivo-pdf-head.woff2', 600, 'Archivo PDF Head'),
+    '.kit,.kit *{font-family:"Archivo PDF",sans-serif!important;font-stretch:normal!important}',
+    '.kit h1,.kit h2,.kit .band__mail{font-family:"Archivo PDF Head",sans-serif!important;font-weight:600!important}',
+    '.kit .brand{font-weight:600!important}',
+  ].join('\n') });
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
   await page.pdf({ path: path.join(root, 'assets/war-monitor-media-kit.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
 
   await browser.close();

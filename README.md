@@ -4,6 +4,8 @@ The public site for warmonitor3.com. It is a static site. GitHub Pages builds it
 
 ## Add a coverage item
 
+Coverage items appear on the Coverage page only. The home page does not list individual reports, so it never looks out of date. It points readers to X for new reports.
+
 1. Open `_data/coverage.yml`.
 2. Copy an existing block and paste it at the top of the list.
 3. Change the values.
@@ -17,15 +19,21 @@ The public site for warmonitor3.com. It is a static site. GitHub Pages builds it
 | `url` | yes | Link to the post on X. |
 | `priority` | no | Priority tag, for example `Breaking`. |
 | `source` | no | The source the report cites, for example `Reuters`. Shown as "Cites Reuters". |
-| `grade` | no | Reliability grade, for example `B2`. |
-| `featured` | no | `true` puts the item on the home page. Keep to about five. |
-| `lat`, `lon` | no | Decimal degrees. Adds a numbered marker to the map. |
+| `lat`, `lon` | no | Decimal degrees. Adds a numbered marker to the map on the Coverage page. |
 | `place` | no | Short place name shown beside the marker. |
 | `label` | no | `left` puts the place name to the left of the marker. Use it when two names collide. |
 
 The map covers 23 to 65 degrees north and 11 degrees west to 58 degrees east. Leave out `lat` and `lon` for anything outside it.
 
 Keep the two-space indentation. YAML is strict about it.
+
+## The home page map
+
+The home page map shows where War Monitor reports: Ukraine, Europe and the Middle East. It does not show individual reports, so it does not date.
+
+The map is drawn by `tools/make-map.mjs`. That file lists which countries count as Europe and as the Middle East, and which cities and seas are named. The map draws no national borders. The source data draws Crimea as part of Russia; the script moves it to Ukraine.
+
+To change the map, edit the lists at the top of that script and run it again. It rewrites `_includes/theatre-map.html` (home page) and `assets/img/map.svg` (Coverage page). It needs the npm packages `d3-geo`, `topojson-client` and `world-atlas`.
 
 ## Change figures, sponsors or the contact address
 
@@ -77,7 +85,7 @@ python3 tools/clean-pdf.py assets/war-monitor-media-kit.pdf
 
 This rewrites `assets/img/share.png`, `assets/img/apple-touch-icon.png`, `favicon.ico` and `assets/war-monitor-media-kit.pdf`. The second script sets the PDF properties to "War Monitor" and nothing else.
 
-The map outline only needs rebuilding if the frame changes. `tools/make-map.mjs` explains how. It needs the npm packages `d3-geo`, `topojson-client` and `world-atlas`.
+The PDF uses the fixed-weight font files in `tools/fonts/`, not the site font. The site font is a variable font, which PDF viewers can draw with stray lines.
 
 ## Rules for this repository
 

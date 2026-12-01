@@ -3,15 +3,22 @@ layout: default
 description: War Monitor reports on European defence and the war in Ukraine from open sources. Publishing on X since 2022, with over 1.5 million followers.
 ---
 {%- assign o = site.data.outlet -%}
-{%- assign featured = site.data.coverage | where: "featured", true -%}
-<section class="hero">
-  <div class="wrap hero__in">
-    <div class="hero__l">
+<section class="theatre">
+  <div class="theatre__win"><div class="theatre__stage">{% include theatre-map.html %}</div></div>
+  <div class="wrap theatre__over">
+    <div class="theatre__text">
       <h1>Open-source reporting on war and defence in Europe.</h1>
       <p class="hero__lede">War Monitor has published on X since {{ o.since }}. Our focus is European defence and the war in Ukraine. We also cover the Middle East.</p>
       <div class="act"><a class="btn" href="{{ '/partnerships/' | relative_url }}">Contact us</a><a class="btn btn--ghost" href="{{ '/how-we-report/' | relative_url }}">How we report</a></div>
+      <div class="key">
+        <p class="key__t">Where we report</p>
+        <ul>
+          <li class="key__ua"><i></i><b>Ukraine</b><span>The centre of our coverage</span></li>
+          <li class="key__eu"><i></i><b>Europe</b><span>Defence and security</span></li>
+          <li class="key__me"><i></i><b>Middle East</b><span>Also covered</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="hero__r">{% include map.html items=featured %}</div>
   </div>
 </section>
 
@@ -21,43 +28,25 @@ description: War Monitor reports on European defence and the war in Ukraine from
     <div><dt>Impressions a month, approximate</dt><dd>{{ o.impressions }}</dd></div>
     <div><dt>Publishing since</dt><dd>{{ o.since }}</dd></div>
   </dl>
+  <div class="live">
+    <p>We publish on X. New reports appear there first.</p>
+    <div><a class="more" href="https://x.com/{{ o.handle }}">@{{ o.handle }} on X</a><a class="more" href="{{ '/coverage/' | relative_url }}">Selected reports</a></div>
+  </div>
 </section>
 
-<section class="wrap sec" aria-labelledby="cov-h">
-  <div class="sh"><h2 id="cov-h">Selected coverage</h2><a class="more" href="{{ '/coverage/' | relative_url }}">All coverage</a></div>
-  <ol class="rows">
-  {%- assign n = 0 -%}
-  {%- for item in featured -%}
-    {%- assign theme = site.data.themes | where: "id", item.theme | first -%}
-    {%- if item.lat and item.lon -%}{%- assign n = n | plus: 1 -%}{%- assign num = n -%}{%- else -%}{%- assign num = false -%}{%- endif %}
-    <li><a class="row th--{{ item.theme }}"{% if num %} id="r{{ num }}"{% endif %} href="{{ item.url }}">
-      <span class="row__n">{% if num %}<span class="badge">{{ num }}</span>{% endif %}</span>
-      <span class="row__h">{% if item.priority %}<span class="pri">{{ item.priority }}</span>{% endif %}{{ item.title }}<span class="vh">, post on X</span></span>
-      <span class="row__th"><span class="dot"></span>{{ theme.name }}</span>
-      <time class="row__d" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %b %Y' }}</time>
-    </a></li>
-  {%- endfor %}
-  </ol>
+<section class="wrap sec" aria-labelledby="top-h">
+  <div class="sh"><h2 id="top-h">What we cover</h2><a class="more" href="{{ '/about/' | relative_url }}">About War Monitor</a></div>
+  <p class="state">The war in <span class="th--ukraine">Ukraine</span> is the centre of our coverage. We also report on <span class="th--europe">European defence</span> and on <span class="th--middle-east">the Middle East</span>. We pay close attention to the <span class="th--technology">technology</span> shaping these wars: uncrewed systems, air defence, electronic warfare, AI and open-source intelligence.</p>
 </section>
 
-<section class="wrap sec split" aria-labelledby="how-h">
+<section class="wrap sec sec--last split" aria-labelledby="how-h">
   <div class="split__l">
     <h2 id="how-h">How we report</h2>
-    <p class="split__p">We work from open sources. A structured report carries four things, so a reader can see where a claim comes from and how much weight to give it.</p>
-    <dl class="kv">
-      <div><dt>Priority tag</dt><dd>How urgent the report is.</dd></div>
-      <div><dt>Source label</dt><dd>The type of source and its leaning.</dd></div>
-      <div><dt>Reliability grade</dt><dd>An Admiralty-style grade.</dd></div>
-      <div><dt>Source link</dt><dd>A link to the original, so it can be checked.</dd></div>
-    </dl>
+    <p class="split__p">We work from open sources. Before we post, we rank what we have.</p>
+    <p class="split__p">We grade the source and the information on the Admiralty scale. The grades are for internal use. We do not publish them.</p>
     <a class="more" href="{{ '/how-we-report/' | relative_url }}">Our method in full</a>
   </div>
   <div class="split__r">{% include grade-key.html %}</div>
-</section>
-
-<section class="wrap sec sec--last" aria-labelledby="top-h">
-  <div class="sh"><h2 id="top-h">What we cover</h2><a class="more" href="{{ '/about/' | relative_url }}">About War Monitor</a></div>
-  <p class="state">The war in <span class="th--ukraine">Ukraine</span> is the centre of our coverage. We also report on <span class="th--europe">European defence</span> and on <span class="th--middle-east">the Middle East</span>. We pay close attention to the <span class="th--technology">technology</span> shaping these wars: uncrewed systems, air defence, electronic warfare, AI and open-source intelligence.</p>
 </section>
 
 {% include contact-band.html %}
