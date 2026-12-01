@@ -2,27 +2,20 @@
 layout: page
 title: Partnerships and contact
 standfirst: For press officers, event organisers and defence companies.
+visual: stats
 description: Audience figures, media kit and contact details for press officers, event organisers and defence companies.
 band_title: Contact
 band_note: "Write to us, or download the one-page media kit."
 ---
 {%- assign o = site.data.outlet -%}
 <div class="wrap">
-  <section class="part" aria-labelledby="p-aud">
-    <h2 id="p-aud">Audience</h2>
-    <div class="prose">
-      {% include stats.html %}
-      <p>We have published on X since {{ o.since }}. Figures as of {{ o.figures_date }}.</p>
-      {% include todo.html text="Add where your audience is (top countries) and any other breakdown you can stand behind." %}
-    </div>
-  </section>
-
   {%- if site.show_todos %}
   <section class="part" aria-labelledby="p-off">
     <h2 id="p-off">What we offer</h2>
     <div class="prose">
       {% include todo.html text="Say what you offer organisers and press officers, for example coverage from defence events." %}
       {% include todo.html text="Say what you offer defence companies, for example sponsorship, and on what terms." %}
+      {% include todo.html text="Add where your audience is (top countries) and any other breakdown you can stand behind." %}
     </div>
   </section>
   {%- endif %}

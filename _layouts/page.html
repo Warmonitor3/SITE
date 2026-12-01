@@ -1,13 +1,23 @@
 ---
 layout: default
 ---
+{%- assign o = site.data.outlet -%}
 <header class="ph">
-  <div class="ph__win"><img class="ph__map" src="{{ '/assets/img/map-wide.svg' | relative_url }}" width="2740" height="1259" alt=""></div>
-  <div class="wrap ph__over">
+  <div class="wrap ph__in">
     <div class="ph__text">
       <h1>{{ page.heading | default: page.title }}</h1>
       {% if page.standfirst %}<p class="ph__sf">{{ page.standfirst }}</p>{% endif %}
     </div>
+    {%- if page.visual == "profile" %}
+    <figure class="ph__vis">
+      <a class="shot" href="https://x.com/{{ o.handle }}"><img src="{{ '/assets/img/x-profile.webp' | relative_url }}" width="898" height="732" alt="The War Monitor profile on X, showing 1.5 million followers and 35.2 thousand posts since March 2022."></a>
+      <figcaption>Our profile on X, {{ o.figures_date }}.</figcaption>
+    </figure>
+    {%- elsif page.visual == "grade" %}
+    <div class="ph__vis">{% include grade-key.html %}</div>
+    {%- elsif page.visual == "stats" %}
+    <div class="ph__vis"><div class="panel">{% include stats.html %}</div><p class="panel__note">Figures as of {{ o.figures_date }}.</p></div>
+    {%- endif %}
   </div>
 </header>
 {{ content }}

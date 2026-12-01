@@ -1,6 +1,5 @@
 // Builds the two maps from Natural Earth 1:50m data (public domain), read from the world-atlas package.
-//   _includes/theatre-map.html   the wide home page map, with labels
-//   assets/img/map-wide.svg      the same wide map as a file, for the banner on the other pages
+//   _includes/theatre-map.html   the wide home page map, with its three area names
 //   assets/img/map.svg           the smaller framed map used by the share image
 //
 // Run from the repository root, giving a folder where d3-geo, topojson-client and world-atlas are installed:
@@ -21,20 +20,9 @@ const { feature, merge } = require('topojson-client');
 const EUROPE = ['Albania', 'Andorra', 'Armenia', 'Austria', 'Azerbaijan', 'Belgium', 'Bosnia and Herz.', 'Bulgaria', 'Croatia', 'Cyprus', 'N. Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Faeroe Is.', 'Finland', 'France', 'Georgia', 'Germany', 'Greece', 'Guernsey', 'Hungary', 'Iceland', 'Ireland', 'Isle of Man', 'Italy', 'Jersey', 'Kosovo', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Macedonia', 'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'San Marino', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'Turkey', 'United Kingdom', 'Vatican', 'Åland'];
 const MIDDLE_EAST = ['Bahrain', 'Egypt', 'Iran', 'Iraq', 'Israel', 'Jordan', 'Kuwait', 'Lebanon', 'Oman', 'Palestine', 'Qatar', 'Saudi Arabia', 'Syria', 'United Arab Emirates', 'Yemen'];
 
-// Labels on the home page map. side: which side of the dot the name sits. minor: hidden on small screens.
-const CITIES = [
-  { name: 'London', lat: 51.51, lon: -0.13, side: 'l' }, { name: 'Paris', lat: 48.86, lon: 2.35, minor: true }, { name: 'Berlin', lat: 52.52, lon: 13.4 },
-  { name: 'Warsaw', lat: 52.23, lon: 21.01, side: 'a', minor: true }, { name: 'Rome', lat: 41.9, lon: 12.5, side: 'l', minor: true }, { name: 'Kyiv', lat: 50.45, lon: 30.52, on: 'ua', minor: true },
-  { name: 'Moscow', lat: 55.75, lon: 37.62 }, { name: 'Ankara', lat: 39.93, lon: 32.86 }, { name: 'Baghdad', lat: 33.31, lon: 44.37, minor: true },
-  { name: 'Tehran', lat: 35.69, lon: 51.39, side: 'l' }, { name: 'Cairo', lat: 30.04, lon: 31.24, side: 'l' },
-];
-// Sea and area names are centred on these points.
-const SEAS = [
-  { name: 'North Sea', lat: 56.1, lon: 3.1 }, { name: 'Baltic<br>Sea', lat: 56.7, lon: 19.3, minor: true }, { name: 'Black Sea', lat: 43.3, lon: 34.4 },
-  { name: 'Mediterranean Sea', lat: 35.2, lon: 18.4 },
-];
+// The only names on the home page map. Each is centred on the point given.
 const REGIONS = [
-  { name: 'Ukraine', cls: 'ua', lat: 48.95, lon: 32.9 }, { name: 'Europe', cls: 'eu', lat: 47.2, lon: 14.2 }, { name: 'Middle East', cls: 'me', lat: 29.0, lon: 43.2 },
+  { name: 'Ukraine', cls: 'ua', lat: 48.95, lon: 31.7 }, { name: 'Europe', cls: 'eu', lat: 48.3, lon: 10.6 }, { name: 'Middle East', cls: 'me', lat: 30.2, lon: 43.6 },
 ];
 
 const topo = JSON.parse(readFileSync(require.resolve('world-atlas/countries-50m.json')));
@@ -102,7 +90,6 @@ function frame({ lon0, lon1, lat0, lat1, W, dropWestOf }) {
 
 // 1. Home page map. Wide, with open ocean on the left for the headline. Styled by assets/css/site.css.
 const hero = frame({ lon0: -75, lon1: 62, lat0: 21, lat1: 64.2, W: 2740, dropWestOf: -11.8 });
-const li = (cls, o, inner) => `<li class="${cls}${o.side === 'l' ? ' tm-l' : ''}${o.side === 'a' ? ' tm-a' : ''}${o.minor ? ' tm-minor' : ''}" style="${hero.pct(o)}">${inner}</li>`;
 const html = `{%- comment -%} Made by tools/make-map.mjs. Do not edit by hand. {%- endcomment -%}
 <svg class="tm" viewBox="0 0 ${hero.W} ${hero.H}" role="img" aria-label="Map of Europe and the Middle East. Ukraine is highlighted as the centre of our coverage. Europe and the Middle East are shaded.">
 <path class="tm-land" d="${hero.paths.land}"/>
@@ -111,16 +98,10 @@ const html = `{%- comment -%} Made by tools/make-map.mjs. Do not edit by hand. {
 <path class="tm-ua" d="${hero.paths.ua}"/>
 </svg>
 <ul class="tm-labels" aria-hidden="true">
-${SEAS.map(s => li('tm-sea', s, s.name)).join('\n')}
-${REGIONS.map(r => li(`tm-reg tm-reg--${r.cls}`, r, r.name)).join('\n')}
-${CITIES.map(c => li(`tm-city${c.on ? ' tm-city--' + c.on : ''}`, c, `<i></i>${c.name}`)).join('\n')}
+${REGIONS.map(r => `<li class="tm-reg--${r.cls}" style="${hero.pct(r)}">${r.name}</li>`).join('\n')}
 </ul>
 `;
 writeFileSync('_includes/theatre-map.html', html);
-
-// The same wide map as a file, for the banner at the top of the other pages.
-const wide = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${hero.W} ${hero.H}"><g stroke-linejoin="round" stroke-width="1"><path vector-effect="non-scaling-stroke" fill="#141E33" stroke="#26364F" d="${hero.paths.land}"/><path vector-effect="non-scaling-stroke" fill="#2A4170" stroke="#090F1A" d="${hero.paths.eu}"/><path vector-effect="non-scaling-stroke" fill="#5A4350" stroke="#090F1A" d="${hero.paths.me}"/><path vector-effect="non-scaling-stroke" fill="#F7AC3E" stroke="#090F1A" d="${hero.paths.ua}"/></g></svg>\n`;
-writeFileSync('assets/img/map-wide.svg', wide);
 
 // 2. Framed map for the share image. Same areas in quieter tones.
 const box = frame({ lon0: -11, lon1: 58, lat0: 23, lat1: 65, W: 2000 });
