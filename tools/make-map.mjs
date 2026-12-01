@@ -20,9 +20,12 @@ const { feature, merge } = require('topojson-client');
 const EUROPE = ['Albania', 'Andorra', 'Armenia', 'Austria', 'Azerbaijan', 'Belgium', 'Bosnia and Herz.', 'Bulgaria', 'Croatia', 'Cyprus', 'N. Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Faeroe Is.', 'Finland', 'France', 'Georgia', 'Germany', 'Greece', 'Guernsey', 'Hungary', 'Iceland', 'Ireland', 'Isle of Man', 'Italy', 'Jersey', 'Kosovo', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Macedonia', 'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'San Marino', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'Turkey', 'United Kingdom', 'Vatican', 'Åland'];
 const MIDDLE_EAST = ['Bahrain', 'Egypt', 'Iran', 'Iraq', 'Israel', 'Jordan', 'Kuwait', 'Lebanon', 'Oman', 'Palestine', 'Qatar', 'Saudi Arabia', 'Syria', 'United Arab Emirates', 'Yemen'];
 
-// The only names on the home page map. Each is centred on the point given.
+// The only names on the home page map. None is placed by eye:
+//   Ukraine      at the centre of its shape, then nudged up a touch.
+//   Europe       on the same line as Ukraine, centred on the land between the Atlantic and Ukraine.
+//   Middle East  centred on the part of its shape that is in view, then nudged up and right.
 const REGIONS = [
-  { name: 'Ukraine', cls: 'ua', lat: 48.95, lon: 31.7 }, { name: 'Europe', cls: 'eu', lat: 48.3, lon: 10.6 }, { name: 'Middle East', cls: 'me', lat: 30.2, lon: 43.6 },
+  { name: 'Ukraine', cls: 'ua' }, { name: 'Europe', cls: 'eu' }, { name: 'Middle East', cls: 'me' },
 ];
 
 const topo = JSON.parse(readFileSync(require.resolve('world-atlas/countries-50m.json')));
@@ -85,11 +88,28 @@ function frame({ lon0, lon1, lat0, lat1, W, dropWestOf }) {
     return g;
   };
   const pct = ({ lat, lon }) => `left:${((lon - lon0) / (lon1 - lon0) * 100).toFixed(2)}%;top:${((merc(lat1) - merc(lat)) / (merc(lat1) - merc(lat0)) * 100).toFixed(2)}%`;
-  return { W, H, path, grid, pct, paths: Object.fromEntries(Object.entries(shapes).map(([k, s]) => [k, path(s)])) };
+  // Projected outlines, for placing the names.
+  const outline = shape => { const rings = []; let cur = null; geoPath(proj, { beginPath() {}, moveTo(x, y) { cur = [[x, y]]; rings.push(cur); }, lineTo(x, y) { cur.push([x, y]); }, closePath() {}, arc() {} })(shape); return rings; };
+  const inside = (rings, x, y) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const place = () => {
+    const ua = geoPath(proj).centroid(shapes.ua);
+    // Europe: the longest stretch of its land on Ukraine's line, west of Ukraine.
+    const eu = outline(shapes.eu); let best = [0, 0], start = null;
+    for (let x = 0; x <= ua[0]; x += 2) { const on = inside(eu, x, ua[1]); if (on && start === null) start = x; if ((!on || x + 2 > ua[0]) && start !== null) { if (x - start > best[1] - best[0]) best = [start, x]; start = null; } }
+    // Middle East: centre of the visible part, top to bottom; centre of its land on that line, side to side.
+    const me = outline(shapes.me); const ys = me.flat().map(p => p[1]).filter(v => v >= 0 && v <= H); const my = (Math.min(...ys) + Math.min(H, Math.max(...ys))) / 2;
+    let mb = [0, 0]; start = null;
+    for (let x = 0; x <= W; x += 2) { const on = inside(me, x, my); if (on && start === null) start = x; if ((!on || x + 2 > W) && start !== null) { if (x - start > mb[1] - mb[0]) mb = [start, x]; start = null; } }
+    const fmt = (x, y) => `left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%`;
+    // Two names are then nudged by hand: Middle East a little up and to the right, Ukraine up a touch.
+    return { ua: fmt(ua[0], ua[1] - H * .007), eu: fmt((best[0] + best[1]) / 2, ua[1]), me: fmt((mb[0] + mb[1]) / 2 + W * .017, my - H * .04) };
+  };
+  return { W, H, path, grid, pct, place, paths: Object.fromEntries(Object.entries(shapes).map(([k, s]) => [k, path(s)])) };
 }
 
 // 1. Home page map. Wide, with open ocean on the left for the headline. Styled by assets/css/site.css.
 const hero = frame({ lon0: -75, lon1: 62, lat0: 21, lat1: 64.2, W: 2740, dropWestOf: -11.8 });
+const spots = hero.place();
 const html = `{%- comment -%} Made by tools/make-map.mjs. Do not edit by hand. {%- endcomment -%}
 <svg class="tm" viewBox="0 0 ${hero.W} ${hero.H}" role="img" aria-label="Map of Europe and the Middle East. Ukraine is highlighted as the centre of our coverage. Europe and the Middle East are shaded.">
 <path class="tm-land" d="${hero.paths.land}"/>
@@ -98,7 +118,7 @@ const html = `{%- comment -%} Made by tools/make-map.mjs. Do not edit by hand. {
 <path class="tm-ua" d="${hero.paths.ua}"/>
 </svg>
 <ul class="tm-labels" aria-hidden="true">
-${REGIONS.map(r => `<li class="tm-reg--${r.cls}" style="${hero.pct(r)}">${r.name}</li>`).join('\n')}
+${REGIONS.map(r => `<li class="tm-reg--${r.cls}" style="${spots[r.cls]}">${r.name}</li>`).join('\n')}
 </ul>
 `;
 writeFileSync('_includes/theatre-map.html', html);

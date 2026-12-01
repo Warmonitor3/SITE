@@ -100,10 +100,8 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .tm-eu, .tm-me, .tm-ua { animation: none; } }
 .theatre:has(.key__ua:hover) :is(.tm-eu, .tm-me), .theatre:has(.key__eu:hover) :is(.tm-ua, .tm-me), .theatre:has(.key__me:hover) :is(.tm-ua, .tm-eu) { opacity: .28; }
 
-.tm-labels li { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; font-weight: 700; font-size: clamp(12.5px, 1.02vw, 17px); letter-spacing: .18em; padding-left: .18em; text-transform: uppercase; }
-.tm-reg--ua { color: var(--on-amber); }
-.tm-reg--eu { color: #B4CDFB; }
-.tm-reg--me { color: #F3C3B8; }
+.tm-labels li { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; font-weight: 600; font-stretch: 96%; font-size: clamp(16px, 1.55vw, 26px); letter-spacing: -.015em; color: var(--white); }
+.tm-labels .tm-reg--ua { color: var(--on-amber); font-weight: 700; }
 
 .theatre__over { position: absolute; inset: 0; pointer-events: none; }
 .theatre__text { position: absolute; left: var(--gut); top: calc(50% + 34px); transform: translateY(-50%); width: min(580px, 38vw); pointer-events: auto; }
@@ -288,10 +286,11 @@ h2 { font-weight: 600; font-stretch: 92%; font-size: 42px; line-height: 1.04; le
 }
 
 @media (max-width: 1120px) {
+  .home .top { position: static; }
   .ph__in { display: block; padding-top: 40px; padding-bottom: 52px; }
   .ph__vis { margin-top: 36px; max-width: 620px; }
   .theatre { display: flex; flex-direction: column; }
-  .theatre__over { position: static; order: -1; pointer-events: auto; padding-top: 36px; }
+  .theatre__over { position: static; order: -1; pointer-events: auto; width: 100%; padding-top: 36px; }
   .theatre__text { position: static; transform: none; width: auto; max-width: 560px; }
   .theatre__win { display: block; margin-top: 36px; width: 100%; max-height: none; aspect-ratio: 1.178; }
   .theatre__stage { position: absolute; right: 0; top: 0; width: auto; height: 100%; margin-left: 0; }
@@ -315,7 +314,7 @@ h2 { font-weight: 600; font-stretch: 92%; font-size: 42px; line-height: 1.04; le
   .theatre h1 { font-size: 44px; }
   .hero__lede { font-size: 18px; margin-top: 20px; }
   .theatre .act { margin-top: 28px; }
-  .tm-labels li { font-size: 10px; letter-spacing: .12em; padding-left: .12em; }
+  .tm-labels li { font-size: 14px; }
 
   .figs { grid-template-columns: 1fr; margin-top: 44px; border-bottom: 0; }
   .figs > div { padding: 20px 0 22px; border-left: 0; border-top: 1px solid var(--line); }
