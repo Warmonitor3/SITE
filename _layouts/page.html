@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<header class="ph">
+  <div class="wrap">
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {% if page.standfirst %}<p class="ph__sf">{{ page.standfirst }}</p>{% endif %}
+  </div>
+</header>
+{{ content }}
+{% unless page.band == false %}{% include contact-band.html title=page.band_title note=page.band_note %}{% endunless %}

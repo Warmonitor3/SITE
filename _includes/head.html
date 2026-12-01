@@ -1,0 +1,29 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign desc = page.description | default: site.description -%}
+{%- if page.url == "/" -%}{%- assign full_title = "War Monitor: open-source reporting on war and defence in Europe" -%}{%- else -%}{%- assign full_title = page.title | append: " | War Monitor" -%}{%- endif %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta name="theme-color" content="#090F1A">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/archivo-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="War Monitor">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/share.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="War Monitor. Open-source reporting on war and defence in Europe.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@{{ site.data.outlet.handle }}">
+<meta name="twitter:title" content="{{ full_title }}">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content="{{ '/assets/img/share.png' | absolute_url }}">
+<meta name="twitter:image:alt" content="War Monitor. Open-source reporting on war and defence in Europe.">

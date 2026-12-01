@@ -1,0 +1,18 @@
+# Site settings. Change text and figures in _data/, not here.
+title: War Monitor
+description: Open-source reporting on war and defence in Europe.
+url: https://warmonitor3.com
+baseurl: ""
+lang: en-GB
+permalink: pretty
+
+# true shows the amber TODO boxes on the pages. Keep false on the live site.
+show_todos: false
+exclude:
+  - tools
+  - README.md
+  - LICENSES.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

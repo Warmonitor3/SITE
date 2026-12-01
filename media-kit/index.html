@@ -1,0 +1,83 @@
+---
+layout: null
+title: Media kit
+permalink: /media-kit/
+sitemap: false
+---
+{%- assign o = site.data.outlet -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>War Monitor media kit</title>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<style>
+@page { size: A4; margin: 0; }
+html, body { background: #05080E; }
+.kit { width: 210mm; height: 297mm; margin: 0 auto; background: var(--night); display: flex; flex-direction: column; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.kit__in { flex: 1; padding: 52px 60px 0; display: flex; flex-direction: column; }
+.kit__top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--mute); }
+.kit .brand { font-size: 19px; gap: 11px; }
+.kit .mark { width: 30px; }
+.kit h1 { margin-top: 62px; font-weight: 600; font-stretch: 92%; font-size: 50px; line-height: 1; letter-spacing: -.036em; color: var(--white); max-width: 11.5em; }
+.kit__lede { margin-top: 20px; font-size: 16px; line-height: 1.5; color: var(--mute); max-width: 33em; }
+.kit .figs { margin-top: 38px; grid-template-columns: 1fr 1.35fr .75fr; }
+.kit .figs { border-bottom: 1px solid var(--line); }
+.kit .figs > div { padding: 20px 0 22px 24px; border-top: 0; border-left: 1px solid var(--line); }
+.kit .figs > div:first-child { padding-left: 0; border-left: 0; }
+.kit .figs dd { font-size: 40px; }
+.kit .figs dt { margin-top: 8px; font-size: 13px; }
+.kit__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-top: 40px; align-items: start; }
+.kit h2 { font-size: 21px; letter-spacing: -.024em; margin-bottom: 9px; }
+.kit h2:not(:first-child) { margin-top: 26px; }
+.kit__cols p { font-size: 14.5px; line-height: 1.5; color: var(--soft); }
+.kit__cols p + p { margin-top: 9px; }
+.kit .gk { padding: 22px 24px 22px; }
+.kit .gk__top { gap: 20px; padding-bottom: 14px; }
+.kit .gk__grade { font-size: 84px !important; margin-left: -4px !important; }
+.kit .gk__read { font-size: 13.5px !important; }
+.kit .gk__scale { padding-top: 14px; }
+.kit .gk__lab { font-size: 12px !important; margin-bottom: 7px !important; }
+.kit .gk ol li { height: 34px; font-size: 13.5px !important; }
+.kit .gk__ends { font-size: 11px !important; margin-top: 6px !important; }
+.kit__sp { margin-top: auto; padding: 0 0 22px; font-size: 13.5px; color: var(--mute); }
+.kit__sp b { font-weight: 500; color: var(--soft); }
+.kit .band > div { padding: 30px 60px 34px; display: flex; justify-content: space-between; align-items: flex-end; }
+.kit .band p { font-size: 13.5px; font-weight: 500; }
+.kit .band__mail { display: block; margin-top: 10px; font-size: 42px; letter-spacing: -.04em; }
+.kit .band ul { text-align: right; font-size: 14.5px; font-weight: 600; line-height: 1.6; }
+@media print { html, body { background: var(--night); } }
+</style>
+</head>
+<body>
+<main class="kit">
+  <div class="kit__in">
+    <div class="kit__top"><span class="brand">{% include mark.svg %}<span>War Monitor</span></span><span>Media kit, {{ o.figures_date }}</span></div>
+    <h1>Open-source reporting on war and defence in Europe.</h1>
+    <p class="kit__lede">War Monitor is a conflict-monitoring outlet. We have published on X since {{ o.since }}. Our focus is European defence and the war in Ukraine. We also cover the Middle East.</p>
+    <dl class="figs">
+      <div><dt>Followers on X</dt><dd>{{ o.followers | replace: "+", "<em>+</em>" }}</dd></div>
+      <div><dt>Impressions a month, approximate</dt><dd>{{ o.impressions }}</dd></div>
+      <div><dt>Publishing since</dt><dd>{{ o.since }}</dd></div>
+    </dl>
+    <div class="kit__cols">
+      <div>
+        <h2>What we cover</h2>
+        <p>The war in Ukraine is the centre of our coverage. We also report on European defence and on the Middle East.</p>
+        <p>We pay close attention to the technology shaping these wars: uncrewed systems, air defence, electronic warfare, AI and open-source intelligence. We are a defence and conflict outlet with a strong interest in technology. We are not a technology publication.</p>
+        <h2>How we report</h2>
+        <p>We work from open sources. A structured report carries a priority tag, a source label, a reliability grade and a link to the source.</p>
+      </div>
+      {% include grade-key.html %}
+    </div>
+    <p class="kit__sp">Sponsors: <b>{{ o.sponsors | join: ", " }}</b></p>
+  </div>
+  <div class="band"><div>
+    <div><p>Contact</p><a class="band__mail" href="mailto:{{ o.email }}">{{ o.email }}</a></div>
+    <ul><li><a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a></li><li><a href="https://x.com/{{ o.handle }}">@{{ o.handle }} on X</a></li></ul>
+  </div></div>
+</main>
+</body>
+</html>

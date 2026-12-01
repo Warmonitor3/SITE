@@ -1,0 +1,30 @@
+{%- comment -%}
+  Draws the map and one numbered marker for each item that has lat and lon.
+  Frame: 11 west to 58 east, 23 to 65 north, Mercator. Keep in step with tools/make-map.mjs.
+  include.items: list of coverage items, in the same order as the list beside it.
+{%- endcomment -%}
+{%- assign n = 0 -%}
+{%- assign located = include.items | where_exp: "i", "i.lat" | sort: "date" -%}
+<figure class="map">
+  <div class="map__frame">
+    <img src="{{ '/assets/img/map.svg' | relative_url }}" width="2000" height="1817" alt="Map of Europe and the Middle East. Numbered markers show where the listed reports took place.">
+    <div class="map__grid" aria-hidden="true">
+      <span class="lat" style="top:17.32%">60°N</span><span class="lat" style="top:45.31%">50°N</span><span class="lat" style="top:67.96%">40°N</span><span class="lat" style="top:87.48%">30°N</span>
+      <span class="lon" style="left:15.94%">0°</span><span class="lon" style="left:30.43%">10°E</span><span class="lon" style="left:44.93%">20°E</span><span class="lon" style="left:59.42%">30°E</span><span class="lon" style="left:73.91%">40°E</span><span class="lon" style="left:88.41%">50°E</span>
+    </div>
+    <ol class="map__pins" aria-hidden="true">
+    {%- for item in include.items -%}
+      {%- if item.lat and item.lon -%}
+        {%- assign n = n | plus: 1 -%}
+        {%- assign m = item.lat | times: 0.0000000792322365814 | plus: -0.0000132658487336 | times: item.lat | plus: 0.000996364347191 | times: item.lat | plus: -0.0334130136676 | times: item.lat | plus: 1.57937633804 | times: item.lat | plus: -3.92133705485 -%}
+        {%- assign x = item.lon | plus: 11 | times: 1.4492753623 -%}
+        {%- assign y = 86.3134698287 | minus: m | times: 1.5952400 -%}
+        {%- if x > 1 and x < 99 and y > 1 and y < 99 %}
+      <li id="p{{ n }}" class="pin th--{{ item.theme }}{% if item.label == 'left' %} pin--l{% endif %}" style="left:{{ x | round: 2 }}%;top:{{ y | round: 2 }}%"><b>{{ n }}</b>{% if item.place %}<span>{{ item.place }}</span>{% endif %}</li>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor %}
+    </ol>
+  </div>
+  <figcaption>{% if located.size > 1 %}Selected reports, {{ located.first.date | date: "%-d %b" }} to {{ located.last.date | date: "%-d %b %Y" }}. {% endif %}Positions are approximate. Map data from Natural Earth.</figcaption>
+</figure>

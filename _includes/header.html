@@ -1,0 +1,12 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="War Monitor, home">{% include mark.svg %}<span>War Monitor</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ '/coverage/' | relative_url }}"{% if page.url == '/coverage/' %} aria-current="page"{% endif %}>Coverage</a>
+      <a href="{{ '/how-we-report/' | relative_url }}"{% if page.url == '/how-we-report/' %} aria-current="page"{% endif %}>How we report</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ '/partnerships/' | relative_url }}"{% if page.url == '/partnerships/' %} aria-current="page"{% endif %}><span class="lg">Partnerships and contact</span><span class="sm">Contact</span></a>
+    </nav>
+  </div>
+</header>

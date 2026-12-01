@@ -1,0 +1,50 @@
+---
+layout: page
+title: About
+heading: About War Monitor
+standfirst: A conflict-monitoring outlet. Publishing on X since 2022.
+description: War Monitor is a conflict-monitoring outlet covering European defence, the war in Ukraine and the Middle East from open sources.
+---
+{%- assign o = site.data.outlet -%}
+<div class="wrap">
+  <section class="part" aria-labelledby="a-what">
+    <h2 id="a-what">What we do</h2>
+    <div class="prose">
+      <p>War Monitor reports on war and defence from open sources. We have published on X since {{ o.since }}. More than 1.5 million people follow us there.</p>
+      <p>Our aim is to show readers where a claim comes from and how much weight to give it.</p>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="a-cover">
+    <h2 id="a-cover">What we cover</h2>
+    <div class="prose">
+      <p>Our core subject is European defence and conflict. The war in Ukraine is central to it.</p>
+      <p>We also cover the Middle East.</p>
+      <p><a href="{{ '/coverage/' | relative_url }}">See selected coverage</a></p>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="a-tech">
+    <h2 id="a-tech">Technology</h2>
+    <div class="prose">
+      <p>We pay close attention to the technology shaping these conflicts: uncrewed systems, air defence, electronic warfare, artificial intelligence and open-source intelligence.</p>
+      <p>We are a defence and conflict outlet with a strong interest in technology. We are not a technology publication.</p>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="a-how">
+    <h2 id="a-how">How we work</h2>
+    <div class="prose">
+      <p>We work from open sources. Our structured reports carry a priority tag, a source label, a reliability grade and a link to the source.</p>
+      <p><a href="{{ '/how-we-report/' | relative_url }}">How we report</a></p>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="a-fund">
+    <h2 id="a-fund">Funding</h2>
+    <div class="prose">
+      <p>War Monitor is supported by sponsors. Our current sponsors are {{ o.sponsors | join: " and " }}.</p>
+      {% include todo.html text="Confirm this wording. If sponsors have no say over coverage, say so here." %}
+    </div>
+  </section>
+</div>

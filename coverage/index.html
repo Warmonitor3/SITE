@@ -1,0 +1,49 @@
+---
+layout: default
+title: Coverage
+description: Selected War Monitor reports on Ukraine, European defence, the Middle East and military technology. Each links to the original post on X.
+---
+{%- assign ordered = "" | split: "" -%}
+{%- for theme in site.data.themes -%}
+  {%- assign items = site.data.coverage | where: "theme", theme.id -%}
+  {%- for item in items -%}{%- assign ordered = ordered | push: item -%}{%- endfor -%}
+{%- endfor -%}
+<div class="wrap cov-top">
+  <div class="cov-top__l">
+    <h1>Coverage</h1>
+    <p>Selected reports, grouped by theme. Each links to the original post on X.</p>
+    <nav class="jump" aria-label="Themes">
+    {%- for theme in site.data.themes -%}
+      {%- assign items = site.data.coverage | where: "theme", theme.id -%}
+      {%- if items.size > 0 %}
+      <a class="th--{{ theme.id }}" href="#{{ theme.id }}"><span class="dot"></span>{{ theme.name }}<i>{{ items.size }}</i></a>
+      {%- endif -%}
+    {%- endfor %}
+    </nav>
+  </div>
+  <div class="cov-top__r">{% include map.html items=ordered %}</div>
+</div>
+
+<div class="wrap groups">
+{%- assign n = 0 -%}
+{%- for theme in site.data.themes -%}
+  {%- assign items = site.data.coverage | where: "theme", theme.id -%}
+  {%- if items.size > 0 %}
+<section class="group th--{{ theme.id }}" id="{{ theme.id }}" aria-labelledby="{{ theme.id }}-h">
+  <div class="group__h"><h2 id="{{ theme.id }}-h"><span class="dot"></span>{{ theme.name }}</h2><p>{{ items.size }} {% if items.size == 1 %}report{% else %}reports{% endif %}</p></div>
+  <ul class="cards">
+    {%- for item in items -%}
+      {%- if item.lat and item.lon -%}{%- assign n = n | plus: 1 -%}{%- assign num = n -%}{%- else -%}{%- assign num = false -%}{%- endif %}
+    <li><a class="card"{% if num %} id="r{{ num }}"{% endif %} href="{{ item.url }}">
+      <p class="card__meta"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>{% if item.priority %}<span class="pri">{{ item.priority }}</span>{% endif %}</p>
+      <h3 class="card__h">{{ item.title }}</h3>
+      <p class="card__foot">{% if num %}<span class="badge" title="Marker {{ num }} on the map">{{ num }}</span>{% endif %}{% if item.grade %}<span class="chip" title="Reliability grade">{{ item.grade }}</span>{% endif %}{% if item.source %}<span>Cites {{ item.source }}</span>{% endif %}<span class="card__x">Post on X</span></p>
+    </a></li>
+    {%- endfor %}
+  </ul>
+</section>
+  {%- endif -%}
+{%- endfor %}
+</div>
+
+{% include contact-band.html %}

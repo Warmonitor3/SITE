@@ -1,0 +1,61 @@
+---
+layout: page
+title: How we report
+standfirst: We work from open sources. This page sets out how we source, label and grade what we publish, and how we correct it.
+description: How War Monitor sources, labels and grades its reports, and how it corrects them.
+---
+<div class="wrap">
+  <section class="part" aria-labelledby="s-src">
+    <h2 id="s-src">Sourcing</h2>
+    <div class="prose">
+      <p>We report from open sources. That means material anyone can find and check.</p>
+      <p>Every structured report links to its source. A reader should not have to take our word for it.</p>
+      {% include todo.html text="List the kinds of source you use, in your own words." %}
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="s-rep">
+    <h2 id="s-rep">Structured reports</h2>
+    <div class="prose">
+      <p>A structured report carries four things.</p>
+      <dl class="kv">
+        <div><dt>Priority tag</dt><dd>How urgent the report is.</dd></div>
+        <div><dt>Source label</dt><dd>The type of source and its leaning.</dd></div>
+        <div><dt>Reliability grade</dt><dd>An Admiralty-style grade.</dd></div>
+        <div><dt>Source link</dt><dd>A link to the original, so it can be checked.</dd></div>
+      </dl>
+      {% include todo.html text="List your priority tags and what each one means." %}
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="s-lab">
+    <h2 id="s-lab">Labelling</h2>
+    <div class="prose">
+      <p>The source label tells the reader two things: what type of source a claim comes from, and which way that source leans.</p>
+      {% include todo.html text="List the source types and leanings you use, and say how a label changes the weight you give a claim." %}
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="s-grd">
+    <h2 id="s-grd">Grading</h2>
+    <div class="prose">
+      <p>Each structured report carries a reliability grade in the style of the Admiralty code. The Admiralty code is a standard way of grading intelligence.</p>
+      <p>In the Admiralty code, a letter grades the source and a number grades the information. <strong>B2</strong> means a usually reliable source and information that is probably true.</p>
+      {% include grade-key.html %}
+      <div class="scales">
+        <div><h3>The source</h3><ul><li><b>A</b>Completely reliable</li><li><b>B</b>Usually reliable</li><li><b>C</b>Fairly reliable</li><li><b>D</b>Not usually reliable</li><li><b>E</b>Unreliable</li><li><b>F</b>Reliability cannot be judged</li></ul></div>
+        <div><h3>The information</h3><ul><li><b>1</b>Confirmed by other sources</li><li><b>2</b>Probably true</li><li><b>3</b>Possibly true</li><li><b>4</b>Doubtful</li><li><b>5</b>Improbable</li><li><b>6</b>Truth cannot be judged</li></ul></div>
+      </div>
+      <p class="note">These are the standard Admiralty scales. A grade describes the evidence at the time of the report. It can change as more evidence appears.</p>
+      {% include todo.html text="Confirm you use both the letter and the number, and that these are your definitions. The scales shown are the standard Admiralty ones." %}
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="s-cor">
+    <h2 id="s-cor">Corrections</h2>
+    <div class="prose">
+      {% include todo.html text="Say what you do when a report turns out to be wrong: how you correct it, how you mark the correction, and how readers can report an error." %}
+      <p>To report an error, write to <a href="mailto:{{ site.data.outlet.email }}">{{ site.data.outlet.email }}</a>.</p>
+    </div>
+  </section>
+</div>
