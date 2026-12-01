@@ -2,30 +2,7 @@
 
 The public site for warmonitor3.com. It is a static site. GitHub Pages builds it with Jekyll each time `main` changes, so there is no build step to run by hand.
 
-## Add a coverage item
-
-Coverage items appear on the Coverage page only. The home page does not list individual reports, so it never looks out of date. It points readers to X for new reports.
-
-1. Open `_data/coverage.yml`.
-2. Copy an existing block and paste it at the top of the list.
-3. Change the values.
-4. Commit to `main`. The site updates in a few minutes.
-
-| Field | Required | What it does |
-| --- | --- | --- |
-| `title` | yes | Short headline. |
-| `date` | yes | `YYYY-MM-DD`. |
-| `theme` | yes | One `id` from `_data/themes.yml`. Decides the group and the colour. |
-| `url` | yes | Link to the post on X. |
-| `priority` | no | Priority tag, for example `Breaking`. |
-| `source` | no | The source the report cites, for example `Reuters`. Shown as "Cites Reuters". |
-| `lat`, `lon` | no | Decimal degrees. Adds a numbered marker to the map on the Coverage page. |
-| `place` | no | Short place name shown beside the marker. |
-| `label` | no | `left` puts the place name to the left of the marker. Use it when two names collide. |
-
-The map covers 23 to 65 degrees north and 11 degrees west to 58 degrees east. Leave out `lat` and `lon` for anything outside it.
-
-Keep the two-space indentation. YAML is strict about it.
+The site does not list individual posts. It points readers to X for reports.
 
 ## The home page map
 
@@ -33,7 +10,7 @@ The home page map shows where War Monitor reports: Ukraine, Europe and the Middl
 
 The map is drawn by `tools/make-map.mjs`. That file lists which countries count as Europe and as the Middle East, and which cities and seas are named. The map draws no national borders. The source data draws Crimea as part of Russia; the script moves it to Ukraine.
 
-To change the map, edit the lists at the top of that script and run it again. It rewrites `_includes/theatre-map.html` (home page) and `assets/img/map.svg` (Coverage page). It needs the npm packages `d3-geo`, `topojson-client` and `world-atlas`.
+To change the map, edit the lists at the top of that script and run it again. It rewrites `_includes/theatre-map.html` (home page) and `assets/img/map.svg` (used by the share image). It needs the npm packages `d3-geo`, `topojson-client` and `world-atlas`.
 
 ## Change figures, sponsors or the contact address
 
@@ -47,17 +24,13 @@ Some sections wait for facts only War Monitor can supply. They are marked in the
 
 They are hidden on the live site. To see them as amber boxes, set `show_todos: true` in `_config.yml`. Set it back to `false` before publishing. When a TODO is answered, replace its line with the real text.
 
-## Add or rename a theme
-
-Edit `_data/themes.yml`. A theme with no items is hidden. A new theme also needs one colour line in `assets/css/site.css`, next to the other `.th--` rules.
-
 ## Where things are
 
 | Path | What |
 | --- | --- |
-| `index.html`, `coverage/`, `how-we-report/`, `about/`, `partnerships/` | The five pages. |
+| `index.html`, `how-we-report/`, `about/`, `partnerships/` | The four pages. |
 | `media-kit/` | The web version of the media kit. The PDF is printed from it. |
-| `_data/` | Coverage items, themes, outlet facts. |
+| `_data/` | Outlet facts: figures, sponsors, contact address. |
 | `_includes/`, `_layouts/` | Layout code. |
 | `assets/` | Stylesheet, font, images, media kit PDF. |
 | `tools/` | Scripts that regenerate the map, images and PDF. Not published. |

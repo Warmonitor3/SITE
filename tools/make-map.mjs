@@ -1,6 +1,6 @@
 // Builds the two maps from Natural Earth 1:50m data (public domain), read from the world-atlas package.
 //   _includes/theatre-map.html   the wide home page map, with labels
-//   assets/img/map.svg           the boxed map behind the numbered markers on the Coverage page
+//   assets/img/map.svg           the smaller framed map used by the share image
 //
 // Run from the repository root, giving a folder where d3-geo, topojson-client and world-atlas are installed:
 //   node tools/make-map.mjs <folder-that-holds-node_modules>
@@ -117,8 +117,7 @@ ${CITIES.map(c => li(`tm-city${c.on ? ' tm-city--' + c.on : ''}`, c, `<i></i>${c
 `;
 writeFileSync('_includes/theatre-map.html', html);
 
-// 2. Coverage page map. Same areas in quieter tones, so the numbered markers stand out.
-//    Frame must stay in step with _includes/map.html.
+// 2. Framed map for the share image. Same areas in quieter tones.
 const box = frame({ lon0: -11, lon1: 58, lat0: 23, lat1: 65, W: 2000 });
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box.W} ${box.H}"><g stroke-linejoin="round" stroke-width="2"><path fill="#17243C" stroke="#2C3E5F" d="${box.paths.land}"/><path fill="#22365C" stroke="#0D1524" d="${box.paths.eu}"/><path fill="#3B3344" stroke="#0D1524" d="${box.paths.me}"/><path fill="#4A4032" stroke="#F7AC3E" stroke-opacity=".75" d="${box.paths.ua}"/></g><path fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2" d="${box.grid(-11)}"/></svg>\n`;
 writeFileSync('assets/img/map.svg', svg);
