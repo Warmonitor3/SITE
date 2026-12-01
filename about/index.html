@@ -10,22 +10,30 @@ description: War Monitor is a conflict-monitoring outlet covering European defen
   <section class="part" aria-labelledby="a-what">
     <h2 id="a-what">What we do</h2>
     <div class="prose">
-      <p>War Monitor reports on war and defence from open sources. We have published on X since {{ o.since }}. More than 1.5 million people follow us there.</p>
+      <p>War Monitor reports on war and defence from open sources. We have published {{ o.reports_text }} reports on X since {{ o.since }}.</p>
+      {% include stats.html %}
     </div>
   </section>
 
   <section class="part" aria-labelledby="a-cover">
     <h2 id="a-cover">What we cover</h2>
     <div class="prose">
-      <p>Our core subject is European defence and conflict. The war in Ukraine is central to it.</p>
-      <p>We also cover the Middle East.</p>
+      <p>Our core subject is European defence and conflict. The war in Ukraine is central to it. We also cover the Middle East.</p>
+      <ul class="key">
+        <li class="key__ua"><i></i><b>Ukraine</b><span>The centre of our coverage</span></li>
+        <li class="key__eu"><i></i><b>Europe</b><span>Defence and security</span></li>
+        <li class="key__me"><i></i><b>Middle East</b><span>Also covered</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="part" aria-labelledby="a-tech">
     <h2 id="a-tech">Technology</h2>
     <div class="prose">
-      <p>We pay close attention to the technology shaping these conflicts: uncrewed systems, air defence, electronic warfare, artificial intelligence and open-source intelligence.</p>
+      <p>We pay close attention to the technology shaping these conflicts.</p>
+      <ul class="tags">
+        <li>Uncrewed systems</li><li>Air defence</li><li>Electronic warfare</li><li>Artificial intelligence</li><li>Open-source intelligence</li>
+      </ul>
       <p>We are a defence and conflict outlet with a strong interest in technology. We are not a technology publication.</p>
     </div>
   </section>
@@ -34,6 +42,7 @@ description: War Monitor is a conflict-monitoring outlet covering European defen
     <h2 id="a-how">How we work</h2>
     <div class="prose">
       <p>We work from open sources. Before we post, we grade the source and the information on the Admiralty scale. This is an internal check.</p>
+      {% include grade-key.html %}
       <p><a href="{{ '/how-we-report/' | relative_url }}">How we report</a></p>
     </div>
   </section>
@@ -41,7 +50,8 @@ description: War Monitor is a conflict-monitoring outlet covering European defen
   <section class="part" aria-labelledby="a-fund">
     <h2 id="a-fund">Funding</h2>
     <div class="prose">
-      <p>War Monitor is supported by sponsors. Our current sponsors are {{ o.sponsors | join: " and " }}.</p>
+      <p>War Monitor is supported by sponsors. Our current sponsors are:</p>
+      <ul class="plates">{% for s in o.sponsors %}<li>{{ s }}</li>{% endfor %}</ul>
       {% include todo.html text="Confirm this wording. If sponsors have no say over coverage, say so here." %}
     </div>
   </section>

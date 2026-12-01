@@ -1,0 +1,6 @@
+{%- assign o = site.data.outlet -%}
+<dl class="stat">
+  <div><dt>Followers on X</dt><dd>{{ o.followers | replace: "+", "<em>+</em>" }}</dd></div>
+  <div><dt>Impressions a month, approximate</dt><dd>{{ o.impressions }}</dd></div>
+  <div><dt>Reports since {{ o.since }}</dt><dd>{{ o.reports | replace: "+", "<em>+</em>" }}</dd></div>
+</dl>

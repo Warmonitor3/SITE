@@ -11,10 +11,7 @@ band_note: "Write to us, or download the one-page media kit."
   <section class="part" aria-labelledby="p-aud">
     <h2 id="p-aud">Audience</h2>
     <div class="prose">
-      <dl class="stat">
-        <div><dt>Followers on X</dt><dd>{{ o.followers | replace: "+", "<em>+</em>" }}</dd></div>
-        <div><dt>Impressions a month, approximate</dt><dd>{{ o.impressions }}</dd></div>
-      </dl>
+      {% include stats.html %}
       <p>We have published on X since {{ o.since }}. Figures as of {{ o.figures_date }}.</p>
       {% include todo.html text="Add where your audience is (top countries) and any other breakdown you can stand behind." %}
     </div>
@@ -33,7 +30,8 @@ band_note: "Write to us, or download the one-page media kit."
   <section class="part" aria-labelledby="p-sp">
     <h2 id="p-sp">Sponsors</h2>
     <div class="prose">
-      <p>Our current sponsors are {{ o.sponsors | join: " and " }}.</p>
+      <p>Our current sponsors are:</p>
+      <ul class="plates">{% for s in o.sponsors %}<li>{{ s }}</li>{% endfor %}</ul>
     </div>
   </section>
 </div>

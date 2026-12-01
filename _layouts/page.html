@@ -2,9 +2,12 @@
 layout: default
 ---
 <header class="ph">
-  <div class="wrap">
-    <h1>{{ page.heading | default: page.title }}</h1>
-    {% if page.standfirst %}<p class="ph__sf">{{ page.standfirst }}</p>{% endif %}
+  <div class="ph__win"><img class="ph__map" src="{{ '/assets/img/map-wide.svg' | relative_url }}" width="2740" height="1259" alt=""></div>
+  <div class="wrap ph__over">
+    <div class="ph__text">
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.standfirst %}<p class="ph__sf">{{ page.standfirst }}</p>{% endif %}
+    </div>
   </div>
 </header>
 {{ content }}

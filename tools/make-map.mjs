@@ -1,5 +1,6 @@
 // Builds the two maps from Natural Earth 1:50m data (public domain), read from the world-atlas package.
 //   _includes/theatre-map.html   the wide home page map, with labels
+//   assets/img/map-wide.svg      the same wide map as a file, for the banner on the other pages
 //   assets/img/map.svg           the smaller framed map used by the share image
 //
 // Run from the repository root, giving a folder where d3-geo, topojson-client and world-atlas are installed:
@@ -116,6 +117,10 @@ ${CITIES.map(c => li(`tm-city${c.on ? ' tm-city--' + c.on : ''}`, c, `<i></i>${c
 </ul>
 `;
 writeFileSync('_includes/theatre-map.html', html);
+
+// The same wide map as a file, for the banner at the top of the other pages.
+const wide = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${hero.W} ${hero.H}"><g stroke-linejoin="round" stroke-width="1"><path vector-effect="non-scaling-stroke" fill="#141E33" stroke="#26364F" d="${hero.paths.land}"/><path vector-effect="non-scaling-stroke" fill="#2A4170" stroke="#090F1A" d="${hero.paths.eu}"/><path vector-effect="non-scaling-stroke" fill="#5A4350" stroke="#090F1A" d="${hero.paths.me}"/><path vector-effect="non-scaling-stroke" fill="#F7AC3E" stroke="#090F1A" d="${hero.paths.ua}"/></g></svg>\n`;
+writeFileSync('assets/img/map-wide.svg', wide);
 
 // 2. Framed map for the share image. Same areas in quieter tones.
 const box = frame({ lon0: -11, lon1: 58, lat0: 23, lat1: 65, W: 2000 });
