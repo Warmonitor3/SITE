@@ -50,8 +50,8 @@ img { max-width: 100%; }
 .top { border-bottom: 1px solid var(--ink); background: var(--paper); }
 .top__in { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
-.brand__name { font-family: var(--serif); font-weight: 600; font-size: 27px; line-height: 1; letter-spacing: -.012em; }
-.mark { width: 34px; height: 34px; display: block; flex: none; }
+.brand__name { font-family: var(--sans); font-weight: 700; font-stretch: 100%; font-size: 21px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; }
+.mark { width: 38px; height: 38px; display: block; flex: none; }
 .nav { display: flex; gap: 32px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .nav a { padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
@@ -209,7 +209,7 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 
 /* Footer */
 .foot { font-size: 14.5px; color: var(--mute); }
 .foot__in { display: grid; grid-template-columns: 5fr 4fr 3fr; column-gap: 32px; padding-top: 48px; padding-bottom: 40px; }
-.foot .brand__name { font-size: 23px; }
+.foot .brand__name { font-size: 17px; }
 .foot .mark { width: 30px; height: 30px; }
 .foot__a p { margin-top: 14px; max-width: 24em; }
 .foot__nav, .foot__c { display: flex; flex-direction: column; gap: 9px; color: var(--ink-2); }
@@ -321,7 +321,7 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 
   :root { --gut: 18px; }
   .top__in { flex-direction: column; align-items: stretch; padding-top: 16px; padding-bottom: 0; }
   .brand { justify-content: center; }
-  .brand__name { font-size: 25px; }
+  .brand__name { font-size: 19px; }
   .mark { width: 30px; height: 30px; }
   .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 14px calc(var(--gut) * -1) 0; border-top: 1px solid var(--rule); font-size: 14.5px; }
   .nav a { padding: 12px 4px 11px; text-align: center; border-bottom: 2px solid transparent; margin-bottom: -1px; }

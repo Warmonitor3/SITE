@@ -20,7 +20,7 @@ Each example has a small locator map, drawn by `tools/make-locators.mjs` into `_
 
 ## Look and branding
 
-Headlines and reading text use Newsreader (a serif). Labels, buttons and navigation use Archivo. Colours are set once at the top of `assets/css/site.css`. The logo is a navy square with a white serif W, in `_includes/mark.svg`, `assets/img/logo.svg` and `assets/img/favicon.svg`.
+Headlines and reading text use Newsreader (a serif). Labels, buttons and navigation use Archivo. Colours are set once at the top of `assets/css/site.css`. The logo is a navy square holding a white 3 by 3 map grid with one square marked in gold, beside WAR MONITOR in spaced capitals. The mark is in `_includes/mark.svg`, `assets/img/logo.svg` and `assets/img/favicon.svg`.
 
 ## The X profile picture on the About page
 
