@@ -3,7 +3,7 @@
     <div class="band__top"><h2 id="band-h">{{ include.title | default: "Partnerships and contact" }}</h2><p>{{ include.note | default: "For press officers, event organisers and defence companies." }}</p></div>
     <a class="band__mail" href="mailto:{{ site.data.outlet.email }}">{{ site.data.outlet.email }}</a>
     <div class="band__act">
-      <a class="btn btn--dark" href="{{ '/assets/war-monitor-media-kit.pdf' | relative_url }}">Download the media kit (PDF)</a>
+      <a class="btn btn--light" href="{{ '/assets/war-monitor-media-kit.pdf' | relative_url }}">Download the media kit (PDF)</a>
       {% if page.url == '/partnerships/' %}<a class="band__more" href="https://x.com/{{ site.data.outlet.handle }}">@{{ site.data.outlet.handle }} on X</a>{% else %}<a class="band__more" href="{{ '/partnerships/' | relative_url }}">Audience and partnerships</a>{% endif %}
     </div>
   </div>

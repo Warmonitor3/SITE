@@ -123,8 +123,8 @@ ${REGIONS.map(r => `<li class="tm-reg--${r.cls}" style="${spots[r.cls]}">${r.nam
 `;
 writeFileSync('_includes/theatre-map.html', html);
 
-// 2. Framed map for the share image. Same areas in quieter tones.
+// 2. Framed map for the share image. Same areas and colours.
 const box = frame({ lon0: -11, lon1: 58, lat0: 23, lat1: 65, W: 2000 });
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box.W} ${box.H}"><g stroke-linejoin="round" stroke-width="2"><path fill="#17243C" stroke="#2C3E5F" d="${box.paths.land}"/><path fill="#22365C" stroke="#0D1524" d="${box.paths.eu}"/><path fill="#3B3344" stroke="#0D1524" d="${box.paths.me}"/><path fill="#4A4032" stroke="#F7AC3E" stroke-opacity=".75" d="${box.paths.ua}"/></g><path fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2" d="${box.grid(-11)}"/></svg>\n`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box.W} ${box.H}"><g stroke-linejoin="round" stroke-width="2"><path fill="#E6E0D3" stroke="#CFC7B6" d="${box.paths.land}"/><path fill="#B4BEC8" stroke="#F5F2EB" d="${box.paths.eu}"/><path fill="#D8C6A4" stroke="#F5F2EB" d="${box.paths.me}"/><path fill="#1B2D4A" stroke="#F5F2EB" d="${box.paths.ua}"/></g><path fill="none" stroke="#15171B" stroke-opacity=".06" stroke-width="2" d="${box.grid(-11)}"/></svg>\n`;
 writeFileSync('assets/img/map.svg', svg);
 console.log(JSON.stringify({ hero: [hero.W, hero.H, html.length], box: [box.W, box.H, svg.length] }));

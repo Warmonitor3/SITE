@@ -10,7 +10,8 @@ const root = path.join(__dirname, '..');
 const base = process.argv[2] || 'http://127.0.0.1:4173';
 
 (async () => {
-  const browser = await chromium.launch();
+  // Set CHROME to a Chrome or Chromium binary to use that instead of Playwright's own.
+  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 
   // Share image, 1200 x 630.
   let page = await (await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })).newPage();
@@ -49,10 +50,10 @@ const base = process.argv[2] || 'http://127.0.0.1:4173';
   const face = (file, weight, family) => `@font-face{font-family:"${family}";font-weight:${weight};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', file)).toString('base64')}) format("woff2")}`;
   await page.addStyleTag({ content: [
     face('archivo-pdf-300.woff2', 300, 'Archivo PDF'), face('archivo-pdf-400.woff2', 400, 'Archivo PDF'), face('archivo-pdf-500.woff2', 500, 'Archivo PDF'),
-    face('archivo-pdf-600.woff2', 600, 'Archivo PDF'), face('archivo-pdf-700.woff2', 700, 'Archivo PDF'), face('archivo-pdf-head.woff2', 600, 'Archivo PDF Head'),
-    '.kit,.kit *{font-family:"Archivo PDF",sans-serif!important;font-stretch:normal!important}',
-    '.kit h1,.kit h2,.kit .band__mail{font-family:"Archivo PDF Head",sans-serif!important;font-weight:600!important}',
-    '.kit .brand{font-weight:600!important}',
+    face('archivo-pdf-600.woff2', 600, 'Archivo PDF'), face('archivo-pdf-700.woff2', 700, 'Archivo PDF'),
+    // Only the sans-serif text changes. The serif (Newsreader) files are already fixed-weight.
+    '.kit{--sans:"Archivo PDF",Arial,sans-serif;font-family:var(--sans)}',
+    '.kit *{font-stretch:normal!important}',
   ].join('\n') });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);

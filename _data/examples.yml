@@ -1,4 +1,5 @@
 # Example reports shown on the home page. Each one is a long read published on X.
+# map names the locator map beside it, made by tools/make-locators.mjs.
 # Views are as shown on X on the date in examples_date. Update both together.
 - title: The Battle of Hostomel Airport
   theme: ukraine
@@ -6,6 +7,7 @@
   date: 18 January 2026
   standfirst: The opening battle of the full-scale invasion, hour by hour. A Russian air assault that nearly ended the war before it started, and the Ukrainian units that stopped it.
   views: "449K"
+  map: hostomel
   url: https://x.com/WarMonitor3/status/2012891955231862902
 - title: The Battle of Mariupol
   theme: ukraine
@@ -13,6 +15,7 @@
   date: 21 January 2026
   standfirst: How a small Ukrainian force held the besieged city against some of Russia's most capable brigades for 90 days, from the first shelling to the last days at Azovstal.
   views: "391K"
+  map: mariupol
   url: https://x.com/WarMonitor3/status/2014000877103698255
 - title: Russia's oil windfall from the Middle East conflict
   theme: middle-east
@@ -20,4 +23,5 @@
   date: 12 March 2026
   standfirst: Disruption in the Strait of Hormuz pushed India and China back towards Russian crude. What the extra revenue is worth to Moscow, and what it could cost.
   views: "105K"
+  map: hormuz
   url: https://x.com/WarMonitor3/status/2032187525809287349

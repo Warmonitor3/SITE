@@ -12,6 +12,16 @@ The map is drawn by `tools/make-map.mjs`. That file lists which countries count 
 
 To change the map, edit the lists at the top of that script and run it again. It rewrites `_includes/theatre-map.html` (home page) and `assets/img/map.svg` (used by the share image). It needs the npm packages `d3-geo`, `topojson-client` and `world-atlas`.
 
+## Examples of our work (home page)
+
+The three example reports are listed in `_data/examples.yml`: title, date, summary, view count, link and the name of the map beside it. View counts do not update by themselves; refresh them with `figures_date`.
+
+Each example has a small locator map, drawn by `tools/make-locators.mjs` into `_includes/locator-<name>.svg`. To add one, add an entry to the list at the top of that script, run it as `node tools/make-locators.mjs <folder-that-holds-node_modules>`, and give its name as `map` in `_data/examples.yml`. It needs the same npm packages as the home page map.
+
+## Look and branding
+
+Headlines and reading text use Newsreader (a serif). Labels, buttons and navigation use Archivo. Colours are set once at the top of `assets/css/site.css`. The logo is a navy square with a white serif W, in `_includes/mark.svg`, `assets/img/logo.svg` and `assets/img/favicon.svg`.
+
 ## The X profile picture on the About page
 
 `assets/img/x-profile.webp` is a screenshot of the War Monitor profile on X. To refresh it, take a new screenshot of the profile while logged out, crop it to the profile, and save it over that file. Check that it shows no account menu, name or notification of whoever took it.
@@ -56,7 +66,7 @@ Needs Node, Playwright with Chromium, and Python with `pypdf`.
 ```
 jekyll build
 (cd _site && python3 -m http.server 4173) &
-node tools/make-assets.cjs http://127.0.0.1:4173
+node tools/make-assets.cjs http://127.0.0.1:4173   # CHROME=/path/to/chrome to use an installed Chrome
 python3 tools/clean-pdf.py assets/war-monitor-media-kit.pdf
 ```
 

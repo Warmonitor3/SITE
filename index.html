@@ -41,19 +41,21 @@ description: War Monitor reports on European defence and the war in Ukraine from
 
 <section class="wrap sec" aria-labelledby="work-h">
   <div class="sh"><h2 id="work-h">Examples of our work</h2><a class="more" href="https://x.com/{{ o.handle }}">More on X</a></div>
-  <ul class="ex">
+  <div class="ex">
     {%- for e in site.data.examples %}
-    <li class="th--{{ e.theme }}">
-      <a href="{{ e.url }}">
-        <p class="ex__meta"><span class="ex__th">{{ e.theme_label }}</span><span>Long read · {{ e.date }}</span></p>
-        <h3>{{ e.title }}</h3>
+    {%- assign lm = 'locator-' | append: e.map | append: '.svg' %}
+    <article class="ex__item{% if forloop.first %} ex__item--lead{% endif %} th--{{ e.theme }}">
+      <div class="ex__fig">{% include {{ lm }} %}</div>
+      <div class="ex__body">
+        <p class="ex__kick"><span class="ex__th">{{ e.theme_label }}</span> Long read</p>
+        <h3><a href="{{ e.url }}">{{ e.title }}</a></h3>
         <p class="ex__sf">{{ e.standfirst }}</p>
-        <p class="ex__foot"><span>{{ e.views }} views</span><span class="more">Read on X</span></p>
-      </a>
-    </li>
+        <p class="ex__meta">{{ e.date }} · {{ e.views }} views on X</p>
+      </div>
+    </article>
     {%- endfor %}
-  </ul>
-  <p class="ex__note">View counts as shown on X, {{ o.figures_date }}.</p>
+  </div>
+  <p class="ex__note">View counts as shown on X, {{ o.figures_date }}. Maps by War Monitor.</p>
 </section>
 
 <section class="wrap sec sec--last split" aria-labelledby="how-h">

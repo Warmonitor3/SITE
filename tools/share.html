@@ -5,14 +5,14 @@
 <title>Share image</title>
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
-html, body { width: 1200px; height: 630px; overflow: hidden; }
-.card { width: 1200px; height: 630px; padding: 60px 64px; display: grid; grid-template-columns: 1fr 452px; column-gap: 56px; align-items: stretch; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--paper); }
+.card { width: 1200px; height: 630px; padding: 56px 64px; display: grid; grid-template-columns: 1fr 440px; column-gap: 56px; align-items: stretch; }
 .l { display: flex; flex-direction: column; justify-content: space-between; }
-.brand { font-size: 30px; gap: 16px; }
-.mark { width: 50px; }
-h1 { font-weight: 600; font-stretch: 92%; font-size: 68px; line-height: .99; letter-spacing: -.036em; color: #fff; }
-.u { font-size: 24px; font-weight: 500; color: var(--mute); }
-.u b { color: var(--amber); font-weight: 500; }
+.brand { gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--ink); }
+.brand__name { font-size: 38px; }
+.mark { width: 44px; height: 44px; }
+h1 { font-family: var(--serif); font-weight: 500; font-size: 64px; line-height: 1.04; letter-spacing: -.018em; color: var(--ink); }
+.u { font-size: 22px; font-weight: 500; color: var(--mute); }
 .r { align-self: center; }
 .map__frame img { width: 100%; }
 </style>
@@ -20,9 +20,9 @@ h1 { font-weight: 600; font-stretch: 92%; font-size: 68px; line-height: .99; let
 <body>
 <div class="card">
   <div class="l">
-    <span class="brand"><svg class="mark" viewBox="0 0 42 40"><path fill="#8FB9FF" d="M0 0h9l5 14.29L19 0h9L14 40z"/><path fill="#F7AC3E" d="M14 0h9l5 14.29L33 0h9L28 40z"/><path fill="#fff" d="M19 0h4l2.5 7.14L21 20 16.5 7.14z"/></svg><span>War Monitor</span></span>
+    <span class="brand"><svg class="mark" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1B2D4A"/><path fill="#fff" transform="translate(10.4 45.9) scale(.41)" d="M71.2 0.3L53.4-48.3L36.3 0.3L23.8 0.3L7-61.8L-0.8-64.7L-0.8-67.6L32.5-67.6L32.5-64.7L24.4-62L35.6-18.2L52.3-67.9L64.1-67.9L81.8-18.7L91.3-62L83.3-64.7L83.3-67.6L106.4-67.6L106.4-64.7L99.1-62L83.4 0.3z"/></svg><span class="brand__name">War Monitor</span></span>
     <h1>Open-source reporting on war and defence in Europe.</h1>
-    <p class="u">warmonitor3.com <b>/</b> @WarMonitor3</p>
+    <p class="u">warmonitor3.com · @WarMonitor3</p>
   </div>
   <div class="r"><div class="map__frame"><img src="../assets/img/map.svg" alt=""></div></div>
 </div>
