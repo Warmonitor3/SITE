@@ -267,6 +267,21 @@ h2 { font-weight: 600; font-stretch: 92%; font-size: 42px; line-height: 1.04; le
 .scales li b { color: var(--white); font-weight: 600; }
 .prose .note { font-size: 15.5px; color: var(--mute); }
 
+/* Examples of our work */
+.ex { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ex li { display: flex; }
+.ex a { position: relative; display: flex; flex-direction: column; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 26px 26px 22px; transition: border-color .15s; }
+.ex a::before { content: ""; position: absolute; left: 26px; top: -1px; width: 44px; height: 3px; background: var(--th); }
+.ex a:hover { border-color: var(--line-2); }
+.ex a:hover .more { color: var(--white); }
+.ex a:hover .more::after { transform: translateX(3px); }
+.ex__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--mute); }
+.ex__th { color: var(--th); font-weight: 600; }
+.ex h3 { margin-top: 18px; font-weight: 600; font-stretch: 94%; font-size: 25px; line-height: 1.12; letter-spacing: -.022em; color: var(--white); }
+.ex__sf { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--soft); }
+.ex__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: auto; padding-top: 22px; font-size: 14px; color: var(--mute); }
+.ex__note { margin-top: 14px; font-size: 13.5px; color: #7C89A0; }
+
 /* 404 */
 .nf > .wrap { padding-top: 120px; padding-bottom: 160px; }
 .nf h1 { font-weight: 600; font-stretch: 92%; font-size: 64px; line-height: 1; letter-spacing: -.036em; color: var(--white); }
@@ -275,6 +290,8 @@ h2 { font-weight: 600; font-stretch: 92%; font-size: 42px; line-height: 1.04; le
 @media (max-width: 1100px) {
   .band__mail { font-size: 7.4vw; }
   .figs dd { font-size: 48px; }
+  .ex { grid-template-columns: 1fr 1fr; }
+  .ex li:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 1340px) {
@@ -339,6 +356,10 @@ h2 { font-weight: 600; font-stretch: 92%; font-size: 42px; line-height: 1.04; le
   .gk__read { font-size: 16px !important; }
   .gk ol li { height: 42px; }
   .state { font-size: 25px; line-height: 1.24; }
+  .ex { grid-template-columns: 1fr; gap: 12px; }
+  .ex a { padding: 22px 20px 18px; }
+  .ex a::before { left: 20px; }
+  .ex h3 { font-size: 22px; margin-top: 14px; }
   .band > .wrap { padding-top: 40px; padding-bottom: 44px; }
   .band__top { display: block; }
   .band__top p { margin-top: 4px; font-weight: 400; }

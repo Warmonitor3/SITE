@@ -39,6 +39,23 @@ description: War Monitor reports on European defence and the war in Ukraine from
   <p class="state">The war in <span class="th--ukraine">Ukraine</span> is the centre of our coverage. We also report on <span class="th--europe">European defence</span> and on <span class="th--middle-east">the Middle East</span>. We pay close attention to the <span class="th--technology">technology</span> shaping these wars: uncrewed systems, air defence, electronic warfare, AI and open-source intelligence.</p>
 </section>
 
+<section class="wrap sec" aria-labelledby="work-h">
+  <div class="sh"><h2 id="work-h">Examples of our work</h2><a class="more" href="https://x.com/{{ o.handle }}">More on X</a></div>
+  <ul class="ex">
+    {%- for e in site.data.examples %}
+    <li class="th--{{ e.theme }}">
+      <a href="{{ e.url }}">
+        <p class="ex__meta"><span class="ex__th">{{ e.theme_label }}</span><span>Long read · {{ e.date }}</span></p>
+        <h3>{{ e.title }}</h3>
+        <p class="ex__sf">{{ e.standfirst }}</p>
+        <p class="ex__foot"><span>{{ e.views }} views</span><span class="more">Read on X</span></p>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="ex__note">View counts as shown on X, {{ o.figures_date }}.</p>
+</section>
+
 <section class="wrap sec sec--last split" aria-labelledby="how-h">
   <div class="split__l">
     <h2 id="how-h">How we report</h2>
